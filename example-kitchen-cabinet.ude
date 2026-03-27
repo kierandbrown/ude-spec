@@ -1,0 +1,477 @@
+{
+  "ude_version": "1.0",
+
+  "job": {
+    "id": "JOB-2026-00147",
+    "name": "Smith Kitchen - Upper Cabinet UC600",
+    "created": "2026-03-27T09:00:00+10:00",
+    "customer": "Smith Residence",
+    "notes": "All panels Egger White Matt W980 ST2. Deliver by 3 April.",
+    "units": "mm",
+    "software": {
+      "name": "DesignStudio Pro",
+      "version": "4.2.1"
+    }
+  },
+
+  "parts": [
+
+    {
+      "id": "P001",
+      "name": "Left Side Panel",
+      "quantity": 1,
+      "part_type": "side_panel",
+      "cabinet_ref": "UC600",
+      "label": "UC600-SIDE-L | JOB-2026-00147",
+      "dimensions": {
+        "length": 720,
+        "width": 310,
+        "thickness": 16,
+        "grain_direction": "length"
+      },
+      "material": {
+        "substrate_type": "particleboard",
+        "substrate_grade": "E1",
+        "face_top": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "face_bottom": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "material_code": "EG-W980-16"
+      },
+      "edges": {
+        "L1": {
+          "banded": true,
+          "material_type": "abs",
+          "thickness_mm": 1.0,
+          "width_mm": 16,
+          "color_name": "White Matt",
+          "color_code": "W980",
+          "manufacturer": "Egger",
+          "finish": "matt"
+        },
+        "L2": {
+          "banded": false
+        },
+        "W1": {
+          "banded": false
+        },
+        "W2": {
+          "banded": false
+        }
+      },
+      "drilling": [
+        {
+          "face": "top",
+          "x": 37,
+          "y": 37,
+          "diameter": 5,
+          "depth": 12,
+          "type": "shelf_pin",
+          "group": "shelf_row_front"
+        },
+        {
+          "face": "top",
+          "x": 37,
+          "y": 69,
+          "diameter": 5,
+          "depth": 12,
+          "type": "shelf_pin",
+          "group": "shelf_row_front"
+        },
+        {
+          "face": "top",
+          "x": 37,
+          "y": 101,
+          "diameter": 5,
+          "depth": 12,
+          "type": "shelf_pin",
+          "group": "shelf_row_front"
+        },
+        {
+          "face": "top",
+          "x": 37,
+          "y": 133,
+          "diameter": 5,
+          "depth": 12,
+          "type": "shelf_pin",
+          "group": "shelf_row_front"
+        },
+        {
+          "face": "top",
+          "x": 273,
+          "y": 37,
+          "diameter": 5,
+          "depth": 12,
+          "type": "shelf_pin",
+          "group": "shelf_row_back"
+        },
+        {
+          "face": "top",
+          "x": 273,
+          "y": 69,
+          "diameter": 5,
+          "depth": 12,
+          "type": "shelf_pin",
+          "group": "shelf_row_back"
+        },
+        {
+          "face": "top",
+          "x": 273,
+          "y": 101,
+          "diameter": 5,
+          "depth": 12,
+          "type": "shelf_pin",
+          "group": "shelf_row_back"
+        },
+        {
+          "face": "top",
+          "x": 273,
+          "y": 133,
+          "diameter": 5,
+          "depth": 12,
+          "type": "shelf_pin",
+          "group": "shelf_row_back"
+        },
+        {
+          "face": "top",
+          "x": 8,
+          "y": 35,
+          "diameter": 7,
+          "depth": 10,
+          "type": "cam_lock",
+          "group": "cams_top"
+        },
+        {
+          "face": "top",
+          "x": 8,
+          "y": 685,
+          "diameter": 7,
+          "depth": 10,
+          "type": "cam_lock",
+          "group": "cams_bottom"
+        }
+      ],
+      "routing": [
+        {
+          "type": "groove",
+          "face": "top",
+          "description": "Back panel groove",
+          "groove": {
+            "width": 8,
+            "depth": 8,
+            "offset": 8,
+            "direction": "length"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "P002",
+      "name": "Right Side Panel",
+      "quantity": 1,
+      "part_type": "side_panel",
+      "cabinet_ref": "UC600",
+      "label": "UC600-SIDE-R | JOB-2026-00147",
+      "notes": "Mirror of P001 - shelf pin rows same, back groove same side.",
+      "dimensions": {
+        "length": 720,
+        "width": 310,
+        "thickness": 16,
+        "grain_direction": "length"
+      },
+      "material": {
+        "substrate_type": "particleboard",
+        "substrate_grade": "E1",
+        "face_top": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "face_bottom": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "material_code": "EG-W980-16"
+      },
+      "edges": {
+        "L1": {
+          "banded": true,
+          "material_type": "abs",
+          "thickness_mm": 1.0,
+          "width_mm": 16,
+          "color_name": "White Matt",
+          "color_code": "W980",
+          "manufacturer": "Egger",
+          "finish": "matt"
+        },
+        "L2": { "banded": false },
+        "W1": { "banded": false },
+        "W2": { "banded": false }
+      },
+      "drilling": [
+        { "face": "top", "x": 37,  "y": 37,  "diameter": 5, "depth": 12, "type": "shelf_pin", "group": "shelf_row_front" },
+        { "face": "top", "x": 37,  "y": 69,  "diameter": 5, "depth": 12, "type": "shelf_pin", "group": "shelf_row_front" },
+        { "face": "top", "x": 37,  "y": 101, "diameter": 5, "depth": 12, "type": "shelf_pin", "group": "shelf_row_front" },
+        { "face": "top", "x": 37,  "y": 133, "diameter": 5, "depth": 12, "type": "shelf_pin", "group": "shelf_row_front" },
+        { "face": "top", "x": 273, "y": 37,  "diameter": 5, "depth": 12, "type": "shelf_pin", "group": "shelf_row_back" },
+        { "face": "top", "x": 273, "y": 69,  "diameter": 5, "depth": 12, "type": "shelf_pin", "group": "shelf_row_back" },
+        { "face": "top", "x": 273, "y": 101, "diameter": 5, "depth": 12, "type": "shelf_pin", "group": "shelf_row_back" },
+        { "face": "top", "x": 273, "y": 133, "diameter": 5, "depth": 12, "type": "shelf_pin", "group": "shelf_row_back" },
+        { "face": "top", "x": 8,   "y": 35,  "diameter": 7, "depth": 10, "type": "cam_lock",  "group": "cams_top" },
+        { "face": "top", "x": 8,   "y": 685, "diameter": 7, "depth": 10, "type": "cam_lock",  "group": "cams_bottom" }
+      ],
+      "routing": [
+        {
+          "type": "groove",
+          "face": "top",
+          "description": "Back panel groove",
+          "groove": {
+            "width": 8,
+            "depth": 8,
+            "offset": 8,
+            "direction": "length"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "P003",
+      "name": "Adjustable Shelf",
+      "quantity": 2,
+      "part_type": "shelf",
+      "cabinet_ref": "UC600",
+      "label": "UC600-SHELF | JOB-2026-00147",
+      "dimensions": {
+        "length": 568,
+        "width": 290,
+        "thickness": 16,
+        "grain_direction": "length"
+      },
+      "material": {
+        "substrate_type": "particleboard",
+        "substrate_grade": "E1",
+        "face_top": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "face_bottom": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "material_code": "EG-W980-16"
+      },
+      "edges": {
+        "L1": {
+          "banded": true,
+          "material_type": "abs",
+          "thickness_mm": 1.0,
+          "width_mm": 16,
+          "color_name": "White Matt",
+          "color_code": "W980",
+          "manufacturer": "Egger",
+          "finish": "matt"
+        },
+        "L2": { "banded": false },
+        "W1": { "banded": false },
+        "W2": { "banded": false }
+      }
+    },
+
+    {
+      "id": "P004",
+      "name": "Door",
+      "quantity": 2,
+      "part_type": "door",
+      "cabinet_ref": "UC600",
+      "label": "UC600-DOOR | JOB-2026-00147",
+      "dimensions": {
+        "length": 714,
+        "width": 296,
+        "thickness": 18,
+        "grain_direction": "length"
+      },
+      "material": {
+        "substrate_type": "mdf",
+        "substrate_grade": "E1",
+        "face_top": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "face_bottom": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "material_code": "EG-W980-MDF-18"
+      },
+      "edges": {
+        "L1": {
+          "banded": true,
+          "material_type": "abs",
+          "thickness_mm": 1.0,
+          "width_mm": 18,
+          "color_name": "White Matt",
+          "color_code": "W980",
+          "manufacturer": "Egger",
+          "finish": "matt"
+        },
+        "L2": {
+          "banded": true,
+          "material_type": "abs",
+          "thickness_mm": 1.0,
+          "width_mm": 18,
+          "color_name": "White Matt",
+          "color_code": "W980",
+          "manufacturer": "Egger",
+          "finish": "matt"
+        },
+        "W1": {
+          "banded": true,
+          "material_type": "abs",
+          "thickness_mm": 1.0,
+          "width_mm": 18,
+          "color_name": "White Matt",
+          "color_code": "W980",
+          "manufacturer": "Egger",
+          "finish": "matt"
+        },
+        "W2": {
+          "banded": true,
+          "material_type": "abs",
+          "thickness_mm": 1.0,
+          "width_mm": 18,
+          "color_name": "White Matt",
+          "color_code": "W980",
+          "manufacturer": "Egger",
+          "finish": "matt"
+        }
+      },
+      "drilling": [
+        {
+          "face": "top",
+          "x": 37,
+          "y": 100,
+          "diameter": 35,
+          "depth": 13,
+          "type": "hinge_cup",
+          "group": "hinge_top",
+          "hardware_ref": "Blum 71B3550"
+        },
+        {
+          "face": "top",
+          "x": 37,
+          "y": 614,
+          "diameter": 35,
+          "depth": 13,
+          "type": "hinge_cup",
+          "group": "hinge_bottom",
+          "hardware_ref": "Blum 71B3550"
+        },
+        {
+          "face": "top",
+          "x": 37,
+          "y": 92,
+          "diameter": 8,
+          "depth": 13,
+          "type": "pilot",
+          "group": "hinge_top"
+        },
+        {
+          "face": "top",
+          "x": 37,
+          "y": 108,
+          "diameter": 8,
+          "depth": 13,
+          "type": "pilot",
+          "group": "hinge_top"
+        },
+        {
+          "face": "top",
+          "x": 37,
+          "y": 606,
+          "diameter": 8,
+          "depth": 13,
+          "type": "pilot",
+          "group": "hinge_bottom"
+        },
+        {
+          "face": "top",
+          "x": 37,
+          "y": 622,
+          "diameter": 8,
+          "depth": 13,
+          "type": "pilot",
+          "group": "hinge_bottom"
+        }
+      ]
+    },
+
+    {
+      "id": "P005",
+      "name": "Back Panel",
+      "quantity": 1,
+      "part_type": "back_panel",
+      "cabinet_ref": "UC600",
+      "label": "UC600-BACK | JOB-2026-00147",
+      "dimensions": {
+        "length": 600,
+        "width": 720,
+        "thickness": 8,
+        "grain_direction": "any"
+      },
+      "material": {
+        "substrate_type": "hdf",
+        "face_top": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "face_bottom": {
+          "type": "melamine",
+          "color_name": "White Matt",
+          "color_code": "W980 ST2",
+          "manufacturer": "Egger",
+          "thickness_mm": 0.8
+        },
+        "material_code": "EG-W980-HDF-8"
+      },
+      "edges": {
+        "L1": { "banded": false },
+        "L2": { "banded": false },
+        "W1": { "banded": false },
+        "W2": { "banded": false }
+      }
+    }
+
+  ]
+}

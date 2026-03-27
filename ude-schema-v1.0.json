@@ -1,0 +1,381 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://udexchange.org/schema/v1.0/ude.schema.json",
+  "title": "UDE - Universal Data Exchange",
+  "description": "Open standard for machine-neutral panel part data exchange. Version 1.0",
+  "type": "object",
+  "required": ["ude_version", "job", "parts"],
+  "additionalProperties": false,
+
+  "properties": {
+
+    "ude_version": {
+      "type": "string",
+      "description": "UDE specification version this file conforms to.",
+      "enum": ["1.0"]
+    },
+
+    "job": {
+      "type": "object",
+      "description": "Top-level job / order metadata.",
+      "required": ["id", "created"],
+      "additionalProperties": false,
+      "properties": {
+        "id":          { "type": "string", "description": "Unique job or order reference." },
+        "name":        { "type": "string", "description": "Human-readable job name." },
+        "created":     { "type": "string", "format": "date-time", "description": "ISO 8601 creation timestamp." },
+        "customer":    { "type": "string", "description": "Customer name or identifier." },
+        "notes":       { "type": "string", "description": "Free-text notes for the manufacturer." },
+        "units": {
+          "type": "string",
+          "description": "Unit of measurement used throughout this file.",
+          "enum": ["mm", "inch"],
+          "default": "mm"
+        },
+        "software": {
+          "type": "object",
+          "description": "Software that generated this file.",
+          "additionalProperties": false,
+          "properties": {
+            "name":    { "type": "string" },
+            "version": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "parts": {
+      "type": "array",
+      "description": "List of panel parts in this job.",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/part" }
+    }
+  },
+
+  "definitions": {
+
+    "part": {
+      "type": "object",
+      "required": ["id", "dimensions", "material"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string",
+          "description": "Unique part identifier within this job."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable part name (e.g. 'Left Side Panel')."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Number of identical parts required.",
+          "minimum": 1,
+          "default": 1
+        },
+        "part_type": {
+          "type": "string",
+          "description": "Classification of the part.",
+          "enum": [
+            "side_panel", "shelf", "top_panel", "bottom_panel",
+            "back_panel", "door", "drawer_front", "drawer_box_side",
+            "drawer_box_front", "drawer_box_back", "drawer_box_bottom",
+            "divider", "filler", "other"
+          ]
+        },
+        "cabinet_ref": {
+          "type": "string",
+          "description": "Reference to the parent cabinet or assembly this part belongs to."
+        },
+        "label": {
+          "type": "string",
+          "description": "Label text to be printed on the part (barcode, QR code content, or plain text)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Manufacturing notes specific to this part."
+        },
+
+        "dimensions": { "$ref": "#/definitions/dimensions" },
+        "material":   { "$ref": "#/definitions/material" },
+        "edges":      { "$ref": "#/definitions/edges" },
+        "drilling":   { "$ref": "#/definitions/drilling_list" },
+        "routing":    { "$ref": "#/definitions/routing_list" }
+      }
+    },
+
+    "dimensions": {
+      "type": "object",
+      "description": "Finished part dimensions.",
+      "required": ["length", "width", "thickness"],
+      "additionalProperties": false,
+      "properties": {
+        "length": {
+          "type": "number",
+          "description": "Part length (longest dimension, X axis).",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "number",
+          "description": "Part width (Y axis).",
+          "exclusiveMinimum": 0
+        },
+        "thickness": {
+          "type": "number",
+          "description": "Part thickness (Z axis, through the panel).",
+          "exclusiveMinimum": 0
+        },
+        "grain_direction": {
+          "type": "string",
+          "description": "Direction grain/pattern runs relative to part axes.",
+          "enum": ["length", "width", "none", "any"]
+        }
+      }
+    },
+
+    "material": {
+      "type": "object",
+      "description": "Substrate and face material specification.",
+      "required": ["substrate_type"],
+      "additionalProperties": false,
+      "properties": {
+        "substrate_type": {
+          "type": "string",
+          "description": "Core/substrate material.",
+          "enum": [
+            "particleboard", "mdf", "mdf_moisture_resistant",
+            "plywood", "plywood_marine", "solid_wood",
+            "hdf", "osb", "other"
+          ]
+        },
+        "substrate_grade": {
+          "type": "string",
+          "description": "Grade or density specification (e.g. 'E1', '800kg/m3', 'A-grade')."
+        },
+        "face_top": { "$ref": "#/definitions/face_material" },
+        "face_bottom": { "$ref": "#/definitions/face_material" },
+        "material_code": {
+          "type": "string",
+          "description": "Manufacturer's internal material code or SKU for this board."
+        }
+      }
+    },
+
+    "face_material": {
+      "type": "object",
+      "description": "Surface finish applied to one face of the panel.",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["melamine", "veneer", "laminate_hpl", "lacquer", "paint", "raw", "other"]
+        },
+        "color_name":  { "type": "string", "description": "Color or finish name (e.g. 'White Matt')." },
+        "color_code":  { "type": "string", "description": "Manufacturer color code (e.g. 'W980 ST2')." },
+        "manufacturer":{ "type": "string", "description": "Surface material manufacturer (e.g. 'Egger', 'Polytec')." },
+        "thickness_mm":{ "type": "number", "description": "Thickness of the applied surface in mm (e.g. 0.8 for melamine)." }
+      }
+    },
+
+    "edges": {
+      "type": "object",
+      "description": "Edge banding specification. Faces defined from the front of the part: L1=bottom/front edge, L2=top/back edge, W1=left edge, W2=right edge.",
+      "additionalProperties": false,
+      "properties": {
+        "L1": { "$ref": "#/definitions/edge" },
+        "L2": { "$ref": "#/definitions/edge" },
+        "W1": { "$ref": "#/definitions/edge" },
+        "W2": { "$ref": "#/definitions/edge" }
+      }
+    },
+
+    "edge": {
+      "type": "object",
+      "description": "Edge banding definition for one edge.",
+      "additionalProperties": false,
+      "properties": {
+        "banded": {
+          "type": "boolean",
+          "description": "Whether this edge receives banding.",
+          "default": false
+        },
+        "material_type": {
+          "type": "string",
+          "enum": ["abs", "pvc", "veneer", "solid_wood", "acrylic", "aluminium", "other"]
+        },
+        "thickness_mm": {
+          "type": "number",
+          "description": "Edge band thickness in mm (e.g. 0.4, 1.0, 2.0)."
+        },
+        "width_mm": {
+          "type": "number",
+          "description": "Edge band width in mm (usually equals panel thickness)."
+        },
+        "color_name":   { "type": "string" },
+        "color_code":   { "type": "string" },
+        "manufacturer": { "type": "string" },
+        "finish": {
+          "type": "string",
+          "enum": ["matt", "gloss", "super_gloss", "textured", "other"]
+        }
+      }
+    },
+
+    "drilling_list": {
+      "type": "array",
+      "description": "List of all drilling/boring operations on this part.",
+      "items": { "$ref": "#/definitions/drill_hole" }
+    },
+
+    "drill_hole": {
+      "type": "object",
+      "description": "A single drilled hole.",
+      "required": ["face", "x", "y", "diameter", "depth"],
+      "additionalProperties": false,
+      "properties": {
+        "face": {
+          "type": "string",
+          "description": "Which face of the panel this hole is drilled from. Top/Bottom = flat faces. Front/Back/Left/Right = edges.",
+          "enum": ["top", "bottom", "front", "back", "left", "right"]
+        },
+        "x": {
+          "type": "number",
+          "description": "X position of hole centre from the part origin (bottom-left corner of the top face)."
+        },
+        "y": {
+          "type": "number",
+          "description": "Y position of hole centre from the part origin."
+        },
+        "diameter": {
+          "type": "number",
+          "description": "Hole diameter.",
+          "exclusiveMinimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "description": "Hole depth. Use null or omit for through-holes; set 'through' to true instead.",
+          "exclusiveMinimum": 0
+        },
+        "through": {
+          "type": "boolean",
+          "description": "True if this is a through-hole (exits the opposite face).",
+          "default": false
+        },
+        "type": {
+          "type": "string",
+          "description": "Functional classification of the hole.",
+          "enum": [
+            "shelf_pin", "hinge_cup", "cam_lock", "dowel",
+            "confirmat", "pilot", "through_bolt", "handle",
+            "line_bore", "other"
+          ]
+        },
+        "group": {
+          "type": "string",
+          "description": "Optional grouping label (e.g. 'hinge_top', 'shelf_row_A') to associate related holes."
+        },
+        "hardware_ref": {
+          "type": "string",
+          "description": "Hardware item reference this hole is for (e.g. 'Blum 71B3550' hinge)."
+        }
+      }
+    },
+
+    "routing_list": {
+      "type": "array",
+      "description": "List of all routing operations on this part (grooves, dados, rabbets, pockets, cutouts).",
+      "items": { "$ref": "#/definitions/routing_op" }
+    },
+
+    "routing_op": {
+      "type": "object",
+      "description": "A single routing operation.",
+      "required": ["type", "face"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Type of routing operation.",
+          "enum": ["groove", "dado", "rabbet", "pocket", "cutout", "profile_edge", "slot"]
+        },
+        "face": {
+          "type": "string",
+          "description": "Face the operation is performed from.",
+          "enum": ["top", "bottom", "front", "back", "left", "right"]
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of this operation (e.g. 'Back panel groove')."
+        },
+
+        "groove": { "$ref": "#/definitions/groove_params" },
+        "rabbet": { "$ref": "#/definitions/rabbet_params" },
+        "pocket": { "$ref": "#/definitions/pocket_params" },
+        "cutout": { "$ref": "#/definitions/cutout_params" }
+      }
+    },
+
+    "groove_params": {
+      "type": "object",
+      "description": "Parameters for a straight groove or dado (runs fully or partially across the panel).",
+      "required": ["width", "depth", "offset"],
+      "additionalProperties": false,
+      "properties": {
+        "width":      { "type": "number", "description": "Groove width.", "exclusiveMinimum": 0 },
+        "depth":      { "type": "number", "description": "Groove depth.", "exclusiveMinimum": 0 },
+        "offset":     { "type": "number", "description": "Distance from the reference edge to the near side of the groove." },
+        "direction":  { "type": "string", "enum": ["length", "width"], "description": "Which axis the groove runs along." },
+        "start":      { "type": "number", "description": "Start position along the groove's axis (omit for full-length)." },
+        "end":        { "type": "number", "description": "End position along the groove's axis (omit for full-length)." }
+      }
+    },
+
+    "rabbet_params": {
+      "type": "object",
+      "description": "Parameters for a rabbet (rebate) along one or more edges.",
+      "required": ["width", "depth", "edge"],
+      "additionalProperties": false,
+      "properties": {
+        "width":  { "type": "number", "description": "Rabbet width (how far in from the edge).", "exclusiveMinimum": 0 },
+        "depth":  { "type": "number", "description": "Rabbet depth.", "exclusiveMinimum": 0 },
+        "edge":   { "type": "string", "enum": ["L1", "L2", "W1", "W2"], "description": "Which edge the rabbet runs along." }
+      }
+    },
+
+    "pocket_params": {
+      "type": "object",
+      "description": "Parameters for a rectangular or circular pocket.",
+      "required": ["x", "y", "depth"],
+      "additionalProperties": false,
+      "properties": {
+        "x":      { "type": "number", "description": "X position of pocket centre or corner." },
+        "y":      { "type": "number", "description": "Y position of pocket centre or corner." },
+        "depth":  { "type": "number", "description": "Pocket depth.", "exclusiveMinimum": 0 },
+        "shape":  { "type": "string", "enum": ["rectangle", "circle"], "default": "rectangle" },
+        "length": { "type": "number", "description": "Pocket length (for rectangle)." },
+        "width":  { "type": "number", "description": "Pocket width (for rectangle)." },
+        "diameter":{ "type": "number", "description": "Pocket diameter (for circle)." },
+        "corner_radius": { "type": "number", "description": "Corner radius for rectangle pocket." }
+      }
+    },
+
+    "cutout_params": {
+      "type": "object",
+      "description": "Parameters for a through-cutout (internal cutout or shaped external profile).",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x":       { "type": "number", "description": "X reference position." },
+        "y":       { "type": "number", "description": "Y reference position." },
+        "shape":   { "type": "string", "enum": ["rectangle", "circle", "other"], "default": "rectangle" },
+        "length":  { "type": "number" },
+        "width":   { "type": "number" },
+        "diameter":{ "type": "number" },
+        "corner_radius": { "type": "number" },
+        "description": { "type": "string", "description": "For complex shapes, describe the cutout." }
+      }
+    }
+
+  }
+}
